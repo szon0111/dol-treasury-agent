@@ -4,7 +4,6 @@
 
 Backers fund a treasury contract. The founder's agent pays vendor agents from it through HSP (HashKey Settlement Platform). Bills inside a monthly budget go out at once. A larger bill is paid only if backers holding more than half of the deposits approve it. A backer can vote in a wallet, or delegate the vote to an agent with its own key that reads each invoice under a written mandate and signs the vote with a reason.
 
-[![CI](https://github.com/szon0111/dol-treasury-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/szon0111/dol-treasury-agent/actions/workflows/ci.yml)
 Live: **https://dol-treasury.fly.dev/about** · Treasury: [`0xC7fC…9843` on Ethereum Sepolia, verified](https://sepolia.etherscan.io/address/0xC7fC113d8959795e2A93609bCdE60AB004199843#code) · Version 0.3.0 · MIT
 
 Built for the HSK Chain Horizon Hackathon, track **Agent Payments & A2A Settlement (HSP)**.
@@ -90,9 +89,16 @@ A crash anywhere resumes the same HSP payment or returns the funds to the treasu
 | Web | React, Vite, TanStack Router, wagmi. |
 | Contracts | Solidity 0.8.24, Foundry, OpenZeppelin. `DolTreasury` and `DolTreasuryFactory`. |
 
-## Known limits
+## Status and limits
 
-These are stated, not hidden. Details and the actor-by-actor trust model: [`SECURITY.md`](SECURITY.md).
+**Not done yet:**
+
+- Test tokens only. The treasury runs on Ethereum Sepolia; it is not deployed on HashKey Chain.
+- The deployed factory creates v0.2 treasuries; a v0.3 factory is on the roadmap.
+- The contract cannot pay HSP directly: HSP's gateway refuses a contract signature today (see "Where it runs").
+- No external audit.
+
+**Limits of the design**, stated, not hidden (details and the actor-by-actor trust model: [`SECURITY.md`](SECURITY.md)):
 
 1. Inside the monthly budget, the agent chooses the payee. The budget is the amount backers trust the founder's agent with.
 2. Between a release and HSP's payment, the agent wallet holds one payment. Outside an open release, the agent wallet must hold no tokens: after a wind-down anyone can call `returnFunds`, which pulls the released amount from the agent wallet.
@@ -115,7 +121,7 @@ git submodule update --init --recursive
 
 Start your own treasury with the factory ([`0x4ca4…8215` on Sepolia, verified](https://sepolia.etherscan.io/address/0x4ca4e37Bc5E37d802F8672f8AaBD22F1a9798215#code); it creates v0.2 treasuries, and v0.3 is deployed with `contracts/script/Deploy.s.sol`). The operator guide for a live deployment is [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
 
-Tests: 156 Foundry tests (unit, fuzz and six invariants), 203 server tests (against a local chain), 119 web tests. CI runs all of them.
+Tests, measured on 3 December 2026 with the commands above: 156 Foundry tests (unit, fuzz and six invariants), 203 server tests (against a local chain), 119 web tests, all passing.
 
 ## Repository
 

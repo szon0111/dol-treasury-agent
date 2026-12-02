@@ -13,3 +13,6 @@ server/.rehearsal/
 # Built web pages (the image builds them)
 web/dist/
 .claude/worktrees/
+
+# Filled-in prompts and notes that may hold keys (never committed)
+*.local.md
