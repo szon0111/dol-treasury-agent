@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Build and test the contracts
+        working-directory: contracts
+        run: |
+          forge build --sizes
+          forge test -vv
+
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      # The server tests deploy the contracts on a local anvil chain.
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.6
+      - name: Build the contracts for the server tests
+        working-directory: contracts
+        run: forge build
+      - name: Install
+        working-directory: server
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        working-directory: server
+        run: bunx tsc --noEmit
+      - name: Test
+        working-directory: server
+        run: bun test --timeout 60000
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.6
+      - name: Install
+        working-directory: web
+        run: bun install --frozen-lockfile
+      - name: Typecheck, test and build
+        working-directory: web
+        run: |
+          bun run typecheck
+          bunx vitest run
+          bun run build

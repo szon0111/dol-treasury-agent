@@ -1,0 +1,1 @@
+ALTER TABLE "vote_notes" ADD COLUMN "delegate" text;

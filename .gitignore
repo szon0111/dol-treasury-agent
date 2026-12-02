@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.production.example
+node_modules/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+.superpowers/
+server/.rehearsal/
+
+# Built web pages (the image builds them)
+web/dist/
+.claude/worktrees/
