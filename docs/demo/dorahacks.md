@@ -4,7 +4,7 @@ Field by field, in the order of the form (screenshot of 3 December 2026). Paste 
 
 ## Logo
 
-Needed: a square image for **Upload Logo**. Dol has no logo, so choose **Letter** (it draws the first letter of the name).
+Upload `docs/demo/logo.png` (512×512, the three-stone mark from the top left of the sidebar). The same mark as a vector: `docs/demo/logo.svg`.
 
 ## Name of your Build
 

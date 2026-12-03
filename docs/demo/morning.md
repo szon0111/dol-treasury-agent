@@ -11,7 +11,7 @@ DoraHacks closes 13:00 KST. The entry needs the GitHub repo, the form and the de
 | 11:15 | Record (about 10 minutes including the vote wait and one retake). | Screen recorder |
 | 11:25 | Edit: cut the waits, add the captions. | Video editor |
 | 11:55 | Upload the video (YouTube unlisted or Loom). | Browser |
-| 12:05 | Fill in the DoraHacks form from [dorahacks.md](dorahacks.md). Logo: choose **Letter**. | Browser |
+| 12:05 | Fill in the DoraHacks form from [dorahacks.md](dorahacks.md). Logo: `docs/demo/logo.png`. | Browser |
 | 12:30 | Final check: every link opens; the README renders on GitHub; the pre-flight passes again. Then submit. | DoraHacks |
 
 ## Recording setup
@@ -46,7 +46,7 @@ DoraHacks closes 13:00 KST. The entry needs the GitHub repo, the form and the de
    The amount must stay at 3.5 USD. The treasury has 1.5 USD of monthly budget left and 3 USD of milestone budget. An invoice of 3 USD or less is approved with no vote, and the treasury agent then pays it through HSP. At 3.5 USD the invoice goes to the backers' vote. The pre-flight checks this.
 6. Never open `server/.env.production`, `server/.env.local` or `contracts/.env` on screen.
 
-## The video (about 2 minutes 40 seconds)
+## The video (about 2 minutes 55 seconds)
 
 Narration is written to be read aloud as it is. Captions in brackets are on-screen text. Everything happens in the browser. Never refresh a page: the treasury, vote and payment pages update themselves every 3 s.
 
@@ -54,7 +54,7 @@ The demo plays one role: **you are one of three backers**. You put 2 USD into a 
 
 ### Scene 1, 0:00 to 0:15, the overview page
 
-> A founder's agent can pay the bills by itself. When the money belongs to backers, a spending cap that the spender sets protects nobody. Dol is a treasury that backers govern. In this demo, I am one of the backers.
+> An agent can pay a bill in seconds. Paying is easy. Trusting the payer is not. When an agent spends backers' money, a spending limit that the spender sets protects nobody. Dol is a treasury that the backers govern. In this demo, I am one of the backers: I put in two dollars.
 
 Show: the overview headline, top of the page.
 
@@ -106,11 +106,11 @@ Show the overview tab, scrolled to "New in v0.3" and "Where it runs".
 
 [Caption: "Delegation · wind-down · returns · milestones"]
 
-### Scene 7, 2:30 to 2:40, close
+### Scene 7, 2:30 to 2:55, close
 
 Back to the top of the overview.
 
-> Agents can spend. The people whose money it is still decide. Dol, on HSP.
+> Soon agents will spend a company's money bill by bill, faster than any person can check. When that money comes from backers, they need a say in where it goes, without signing every bill themselves. Dol gives them that. Small bills go out at once. Large ones wait for the people whose money it is, or for the agents that vote under their written mandates. The contract keeps every agent inside those rules, and HSP pays the vendor. That is Dol: a treasury that backers govern, settled through HSP. Agents can spend. The people whose money it is still decide.
 
 [Caption: github.com/szon0111/dol-treasury-agent · dol-treasury.fly.dev/about]
 
