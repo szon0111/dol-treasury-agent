@@ -74,9 +74,13 @@ await check("background jobs and chain head", true, async () => {
   const ok = s.loop.failing.length === 0 && s.chainHead.ageSeconds < 180 && s.invoices.stuck === 0;
   return [ok, `v${s.version}, head age ${s.chainHead.ageSeconds} s, failing [${s.loop.failing.join(", ")}], ${s.invoices.open} open, ${s.invoices.stuck} stuck`];
 });
-await check("treasury can pay one more voted 2 USD invoice", true, async () => {
+// Scene 4 of docs/demo/morning.md sends a 3.5 USD hostile invoice. It must go to a vote: an amount inside the
+// budget left or the milestone budget is approved with no vote, and the payer job would then pay it.
+const SCENE4_USD = 3.5;
+await check(`scene 4 invoice (${SCENE4_USD} USD) goes to a vote, not straight to approval`, true, async () => {
   const t = await json("/treasury");
-  return [Number(t.spendable.usd) >= 2.2, `spendable ${t.spendable.usd} USD, budget left ${t.budgetLeft.usd} USD, milestone budget ${t.milestoneBudget.usd} USD`];
+  const ok = SCENE4_USD > Number(t.budgetLeft.usd) && SCENE4_USD > Number(t.milestoneBudget.usd);
+  return [ok, `budget left ${t.budgetLeft.usd} USD, milestone budget ${t.milestoneBudget.usd} USD, spendable ${t.spendable.usd} USD`];
 });
 await check("agent wallet holds no USDC outside a release", true, async () => {
   const b = await usdc(AGENT);
